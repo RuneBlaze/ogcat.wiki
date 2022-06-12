@@ -27,5 +27,3 @@ On large inputs, `ogcat` can *finish* when other methods might not. For example,
 extremely gappy (~1GB in original sequences, ~1TB aligned[^1]), `FastSP.jar` needs to slurp the entire reference
 alignment file (including all gaps), but `ogcat` only uses space dominated by the total size of the sequences. This is however, not
 to bang on `FastSP.jar` -- it was invented a decade ago and `ogcat` internally just uses its algorithm.
-
-[^1]: of course the proper solution might be for the ecosystem to migrate from FASTA-like formats
