@@ -21,6 +21,19 @@ Summary
 ```
 
 On large inputs, `ogcat` can *finish* when other methods might not. For example, on very large FASTA alignments that are
-extremely gappy (~1GB in original sequences, ~1TB aligned[^1]), `FastSP.jar` needs to slurp the entire reference
+extremely gappy (~1GB in original sequences, ~1TB aligned), `FastSP.jar` needs to slurp the entire reference
 alignment file (including all gaps), but `ogcat` only uses space dominated by the total size of the sequences. This is however, not
 to bang on `FastSP.jar` -- it was invented a decade ago and `ogcat` internally just uses its algorithm.
+
+## Input formats
+
+For phylogenetic trees, `ogcat` takes in Newick trees. Depending on commands a single file might be allowed to contain
+multiple new-line separated Newick trees.
+
+For alignment files, `ogcat` takes in FASTA alignments. Commands do work on alignments that have singleton insertion sites
+marked in lower letters.
+
+To facilitate large data, `ogcat` allows reading from compressed files (using the [autocompress](https://docs.rs/autocompress/latest/autocompress/) crate). Input formats can be in the `gz`, `lz`, or `zst` formats (but `zst`
+is the safe default format to use as it is usually all-around better than `gz` and better-compressed than `lz`), while
+output formats can be in `gz` and `zst`. The compression format can be auto-detected at least by file extension. For example,
+`aln.fa.zst` will be transparently read just as reading `aln.fa`.
