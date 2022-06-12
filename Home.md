@@ -1,6 +1,3 @@
-ogcat manual
-==============
-
 `ogcat` is a set of fast (efficiently implemented) and scalable (fast asymptotic running time, low memory usage) utilities for working with large-scale Newick and FASTA files. The goal is to complement the existing ecosystem (think `RAxML`, `gotree`, etc.) in features while staying scalable to large scale data when existing tools do not (think TB-size FASTA alignments).
 
 ## Why?
