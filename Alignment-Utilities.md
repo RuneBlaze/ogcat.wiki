@@ -31,7 +31,7 @@ The JSON output format looks something like this:
 }
 ```
 
-where the column count take into account lower-case letters (i.e., singleton columns), and the expansion
+where the column count takes into account lower-case letters (i.e., singleton columns), and the expansion
 score is defined as `est_columns/ref_columns`.
 
 ## Masking
