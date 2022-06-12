@@ -1,4 +1,4 @@
-`ogcat` is a set of fast (efficiently implemented) and scalable (fast asymptotic running time, low memory usage) utilities for working with large-scale Newick and FASTA files. The goal is to complement the existing ecosystem (think `RAxML`, `gotree`, etc.) in features while staying scalable to large scale data when existing tools do not (think TB-size FASTA alignments).
+`ogcat` is a set of fast and scalable (fast asymptotic running time, low memory usage, with reasonable running time) utilities for working with large-scale Newick and FASTA files. The goal is to complement the existing ecosystem (think `RAxML`, `gotree`, etc.) in features while staying scalable to large scale data when existing tools do not (think TB-size FASTA alignments).
 
 ## Why?
 
@@ -34,6 +34,6 @@ For alignment files, `ogcat` takes in FASTA alignments. Commands do work on alig
 marked in lower letters.
 
 To facilitate large data, `ogcat` allows reading from compressed files (using the [autocompress](https://docs.rs/autocompress/latest/autocompress/) crate). Input formats can be in the `gz`, `lz`, or `zst` formats (but `zst`
-is the safe default format to use as it is usually all-around better than `gz` and better-compressed than `lz`), while
+is the safe default format to use as it is usually all-around better than `gz` and better-compressed than `lz`), and the
 output formats can be in `gz` and `zst`. The compression format can be auto-detected at least by file extension. For example,
 `aln.fa.zst` will be transparently read just as reading `aln.fa`.
