@@ -6,7 +6,7 @@ For moderate sized inputs, `ogcat` on some tasks provides 5x-20x speed-up over e
 
 For example, for computing sum-of-pairs error rates for alignments on 1000 sequences with average sequence length around 1000
 (1000M2, replicate 0, `pasta_4_align.txt` from the [MAGUS data](https://databank.illinois.edu/datasets/IDB-2643961)):
-```bash
+```
 Benchmark 1: ogcat sp -r true_align.txt -e pasta_4_align.txt
   Time (mean ± σ):      49.4 ms ±   1.1 ms    [User: 41.8 ms, System: 18.2 ms]
   Range (min … max):    47.6 ms …  53.6 ms    56 runs
@@ -23,7 +23,7 @@ Summary
 On large inputs, `ogcat` can *finish* when other methods might not. For example, on very large FASTA alignments that are
 extremely gappy (~1GB in original sequences, ~1TB aligned), `FastSP.jar` needs to slurp the entire reference
 alignment file (including all gaps), but `ogcat` only uses space dominated by the total size of the sequences. This is however, not
-to bang on `FastSP.jar` -- it was invented a decade ago and `ogcat` internally just uses its algorithm.
+to bash on `FastSP.jar` -- it was invented a decade ago and `ogcat` internally just uses its algorithm.
 
 ## Input formats
 
