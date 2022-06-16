@@ -7,11 +7,16 @@ USAGE:
     ogcat sp [OPTIONS] --ref <REFERENCE> --est <ESTIMATED>
 
 OPTIONS:
-    -e, --est <ESTIMATED>    Path to estimated alignment in FASTA format
-    -h, --help               Print help information
-        --ignore-case        Treats lower-case letters NOT as insertion columns
-    -r, --ref <REFERENCE>    Path to reference alignment in FASTA format
-        --restricted         Allows comparison when the reference is a subset of the estimated
+    -e, --est <ESTIMATED>           Path to estimated alignment in FASTA format
+    -h, --help                      Print help information
+        --ignore-case               Treats lower-case letters NOT as insertion columns for both
+                                    reference and estimated
+        --ignore-case-est           "ignore-case" only for the estimated alignment
+        --ignore-case-ref           "ignore-case" only for the reference alignment
+    -m, --missing <MISSING_CHAR>    Specifies an additional character denoting missing data (gap)
+    -r, --ref <REFERENCE>           Path to reference alignment in FASTA format
+        --restricted                Allows comparison when the reference is a subset of the
+                                    estimated
 ```
 
 The default behavior mimics `FastSP.jar` when run with `-ml -mlr`, that is, lower case letters are treated as singleton insertions.
