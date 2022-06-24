@@ -21,7 +21,7 @@ OPTIONS:
 
 The default behavior mimics `FastSP.jar` when run with `-ml -mlr`, that is, lower case letters are treated as singleton insertions.
 
-The JSON output format looks something like this:
+The JSON output format (using `ogcat --format json sp [...]`) looks something like this:
 
 ```json
 {
